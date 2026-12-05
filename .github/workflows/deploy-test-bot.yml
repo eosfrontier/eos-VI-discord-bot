@@ -21,5 +21,8 @@ jobs:
             pm2 stop 5
             cd /var/eos_apps/eos-VI-discord-bot
             git pull
-            python3 -m pip install -r requirements.txt
+            export PYENV_ROOT="$HOME/.pyenv"
+            export PATH="$PYENV_ROOT/bin:$PYENV_ROOT/shims:$PATH"
+            eval "$(pyenv init -)"
+            pip install -r requirements.txt
             pm2 start 5
