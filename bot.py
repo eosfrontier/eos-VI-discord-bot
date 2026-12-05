@@ -120,16 +120,16 @@ async def post_via_webhook(
 
 @bot.event
 async def setup_hook():
-    if ALLOWED_GUILD_ID:
-        guild = discord.Object(id=ALLOWED_GUILD_ID)
-        bot.tree.copy_global_to(guild=guild)
-        try:
-            await bot.tree.sync(guild=guild)
-        except discord.Forbidden:
-            await bot.tree.sync()
-    else:
-        await bot.tree.sync()
+    if not ALLOWED_GUILD_ID:
+        raise RuntimeError("No valid GUILD_ID configured.")
 
+    guild = discord.Object(id=ALLOWED_GUILD_ID)
+
+    bot.tree.copy_global_to(guild=guild)
+    synced = await bot.tree.sync(guild=guild)
+
+    bot.tree.clear_commands(guild=None)
+    await bot.tree.sync(guild=None)
 
 @bot.tree.command(name="vi", description="Send a message as a configured VI.")
 @app_commands.describe(
