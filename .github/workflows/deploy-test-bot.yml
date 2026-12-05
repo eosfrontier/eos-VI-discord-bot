@@ -19,6 +19,6 @@ jobs:
           key: ${{ secrets.GCP_VM_SSH_KEY }}
           script: |
             pm2 stop 5
-            cwd /var/eos_apps/eos-VI-discord-bot
+            cd /var/eos_apps/eos-VI-discord-bot
             git pull
             pm2 start 5
